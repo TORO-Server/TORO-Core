@@ -85,8 +85,8 @@ class ReportModule : Module("report", "Report") {
 
     private fun setBlocked(name: String, block: Boolean) {
         if (block) blocked += name else blocked -= name
-        config.set("blockedReports", blocked.toList())
-        saveConfig()
+        val snapshot = blocked.toList()
+        updateConfigFile { it.set("blockedReports", snapshot) }
     }
 
     /** 5 分間に 10 回まで */

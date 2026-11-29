@@ -45,8 +45,7 @@ class WorldBorderModule : Module("world-border", "WorldBorder") {
     }
 
     internal fun save() {
-        settings.writeTo(config)
-        saveConfig()
+        updateConfigFile { settings.writeTo(it) }
     }
 
     /** 境界を見回るタスクを (間隔を変えたときは) 動かし直す */

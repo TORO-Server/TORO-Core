@@ -99,6 +99,16 @@ abstract class Module(
         config.save(configFile)
     }
 
+    /**
+     * ディスク上の現在の config.yml を読み直し、[write] で指定した変更だけを反映して保存する。
+     * 稼働中にディスク側で編集された他のキーは保持される。保存後はメモリ側もディスクに一致させる。
+     * モジュールが実行時に書き換えるキーの保存には、全体を書き戻す [saveConfig] ではなくこちらを使う。
+     */
+    fun updateConfigFile(write: (YamlConfiguration) -> Unit) {
+        ConfigFiles.update(configFile, write)
+        reloadConfig()
+    }
+
     /** JAR 内の `modules/<id>/<path>` を読む */
     fun resource(path: String): YamlConfiguration? =
         plugin.getResource("modules/$id/$path")?.use { YamlConfiguration.loadConfiguration(InputStreamReader(it, Charsets.UTF_8)) }
